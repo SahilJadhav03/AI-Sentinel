@@ -1,0 +1,84 @@
+/* ===============================
+   Dashboard Specific Styles
+   =============================== */
+
+/* Additional dashboard animations and specific overrides */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.kpi-card {
+    animation: fadeInUp 0.4s var(--md-sys-motion-easing-emphasized) backwards;
+}
+
+.kpi-card:nth-child(1) {
+    animation-delay: 0ms;
+}
+
+.kpi-card:nth-child(2) {
+    animation-delay: 50ms;
+}
+
+.kpi-card:nth-child(3) {
+    animation-delay: 100ms;
+}
+
+.kpi-card:nth-child(4) {
+    animation-delay: 150ms;
+}
+
+/* Risk score animation */
+@keyframes riskScoreFill {
+    from {
+        stroke-dashoffset: 534;
+    }
+}
+
+.risk-score-progress {
+    animation: riskScoreFill 1.5s var(--md-sys-motion-easing-emphasized) 0.3s backwards;
+}
+
+/* Table row animation */
+
+.table-row {
+    animation: fadeInUp 0.3s var(--md-sys-motion-easing-standard) backwards;
+}
+
+.table-row:nth-child(1) {
+    animation-delay: 0ms;
+}
+
+.table-row:nth-child(2) {
+    animation-delay: 30ms;
+}
+
+.table-row:nth-child(3) {
+    animation-delay: 60ms;
+}
+
+.table-row:nth-child(4) {
+    animation-delay: 90ms;
+}
+
+.table-row:nth-child(5) {
+    animation-delay: 120ms;
+}
+
+/* Reduced motion override */
+@media (prefers-reduced-motion: reduce) {
+
+    .kpi-card,
+    .table-row,
+    .risk-score-progress {
+        animation: none;
+    }
+}

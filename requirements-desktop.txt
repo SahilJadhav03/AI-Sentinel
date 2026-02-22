@@ -1,0 +1,16 @@
+# Desktop-specific dependencies (add to requirements.txt)
+
+# Qt Framework
+PySide6>=6.6.0
+PySide6-Essentials>=6.6.0
+PySide6-Addons>=6.6.0
+
+# Packaging
+pyinstaller>=6.0.0
+auto-py-to-exe>=2.0.0
+
+# Encryption for config
+cryptography>=41.0.0
+
+# Existing backend dependencies (already in requirements.txt)
+# fastapi, uvicorn, sqlalchemy, etc.

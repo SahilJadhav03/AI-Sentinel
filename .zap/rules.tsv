@@ -1,0 +1,8 @@
+10041	IGNORE	(Informational - Integer Overflow)
+10038	IGNORE	(Content Security Policy)
+10023	IGNORE	(Information Disclosure - Debug)
+10021	IGNORE	(X-Content-Type- Options)
+10020	IGNORE	(X-Frame-Options)
+10011	IGNORE	(Cookie Without Secure Flag)
+10010	IGNORE	(Cookie No HttpOnly Flag)
+2	IGNORE	(Private IP Disclosure)

@@ -1,0 +1,57 @@
+version: '3.8'
+
+# Docker Compose Override for Staging Environment
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-sentinel-staging
+    env_file:
+      - .env.staging
+    ports:
+      - "8000:8000"
+    depends_on:
+      - staging-db
+      - staging-redis
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8000/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  staging-db:
+    image: postgres:15-alpine
+    container_name: ai-sentinel-staging-db
+    environment:
+      POSTGRES_DB: ai_sentinel_staging
+      POSTGRES_USER: sentinel
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-staging_password}
+    volumes:
+      - staging-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U sentinel" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  staging-redis:
+    image: redis:7-alpine
+    container_name: ai-sentinel-staging-redis
+    command: redis-server --appendonly yes
+    volumes:
+      - staging-redis-data:/data
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ai-sentinel-staging-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-staging-data:/root/.ollama
+
+volumes:
+  staging-db-data:
+  staging-redis-data:
+  ollama-staging-data:

@@ -1,0 +1,9 @@
+{
+    "api_key_encrypted": null,
+    "gateway_api_key": "desktop-default-key",
+    "default_model": "gpt-3.5-turbo",
+    "temperature": 0.7,
+    "max_tokens": 1000,
+    "theme": "dark",
+    "database_path": "audit_logs.db"
+}
