@@ -448,4 +448,4 @@ MIT License - See [LICENSE](LICENSE) file
 
 ---
 
-**Built with ❤️ using FastAPI, OpenAI, and Material Design 3**
+
